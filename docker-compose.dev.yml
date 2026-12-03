@@ -24,7 +24,7 @@ services:
       - monitoring
 
   alertmanager:
-    image: prom/alertmanager:v0.35.0
+    image: prom/alertmanager:v0.35.1
     restart: unless-stopped
     environment:
       ALERT_TELEGRAM_BOT_TOKEN: ${ALERT_TELEGRAM_BOT_TOKEN:-000000000:replace-with-real-token}
@@ -59,7 +59,7 @@ services:
       - monitoring
 
   loki:
-    image: grafana/loki:3.7.9
+    image: grafana/loki:3.7.11
     restart: unless-stopped
     command:
       - --config.file=/etc/loki/loki.yml
@@ -70,7 +70,7 @@ services:
       - monitoring
 
   alloy:
-    image: grafana/alloy:v1.21.3
+    image: grafana/alloy:v1.22.0
     restart: unless-stopped
     environment:
       MONITORING_ENVIRONMENT: development
@@ -85,7 +85,7 @@ services:
       - monitoring
 
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     restart: unless-stopped
     pid: host
     command:
