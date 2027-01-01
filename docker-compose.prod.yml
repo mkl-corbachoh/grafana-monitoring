@@ -15,7 +15,7 @@ services:
       traefik.http.services.mkit-monitoring-grafana.loadbalancer.server.port: "3000"
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     restart: unless-stopped
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -50,7 +50,7 @@ services:
       - monitoring
 
   blackbox-exporter:
-    image: prom/blackbox-exporter:v0.29.1
+    image: prom/blackbox-exporter:v0.30.0
     restart: unless-stopped
     command:
       - --config.file=/etc/blackbox_exporter/blackbox.yml
@@ -71,7 +71,7 @@ services:
       - monitoring
 
   alloy:
-    image: grafana/alloy:v1.22.0
+    image: grafana/alloy:v1.23.0
     restart: unless-stopped
     environment:
       MONITORING_ENVIRONMENT: production
